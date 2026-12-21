@@ -2,6 +2,8 @@
 
 简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map/blob/main/README.md)
 
+**线上体验**　[商场地图与品牌导购](https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html)
+
 这个 BRT Vue 3 商场导购示例展示了怎样从店铺目录进入室内地图。顾客可以按区域、分类或首字母查找商户，通过店铺卡片打开具体门店，还可以从首页进入寻车流程。
 
 ## 操作流程与源码入口

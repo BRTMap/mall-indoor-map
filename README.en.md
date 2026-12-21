@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map/blob/main/README.en.md)
 
+**Live demo**　[Shopping mall map and store directory](https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html)
+
 This BRT Vue 3 shopping guide connects a store directory to an indoor map. Shoppers can filter by area, category or initial, open a specific store from its card and access the car finder from the home page.
 
 ## How it works
