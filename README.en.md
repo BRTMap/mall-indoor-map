@@ -31,6 +31,17 @@ The home page also links to the car finder. The parking navigation example below
 | [src/views/home/Index.vue](src/views/home/Index.vue) | Review the directory, map and car finder shortcuts. |
 | [src/views/brand-list/](src/views/brand-list/) | Compare the brand list with the home directory. |
 
+## Integration requirements
+
+To use your own venue, sign in to the [BRT Open Platform](https://open.brtmap.com). Under **建筑与地图 → 建筑管理** (Building Management), find the venue’s `buildingID` and its matching `token`.
+
+| Developer guide | Integration |
+| --- | --- |
+| [BRTMap · Indoor maps](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | Load the map SDK script and stylesheet, give the map container a width and height, then initialize `brtmap.Map`. |
+| [BRTLoc · Indoor positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | For live mobile positioning, create `brtloc.Location` and listen for `location` and `compass` events to update position and heading. The guide covers H5 integration with WeChat Mini Programs, Alipay Mini Programs and native apps. |
+
+Link each store to a point of interest (POI) on the correct floor and in the correct building. Give each branch of the same brand its own destination ID.
+
 ## Run locally
 
 Use Node.js 22 and npm.
@@ -48,6 +59,16 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 | --- | --- |
 | [Parking navigation and car finder](https://github.com/Nanyou9/indoor-parking-navigation) | Find spaces near facilities or locate a parked car |
 | [Touchscreen kiosks](https://github.com/Nanyou9/indoor-map-kiosk) | Plan a route on a kiosk and continue on a phone |
+
+## Business enquiries
+
+Contact BRT for indoor mapping, positioning hardware or help integrating your venue.
+
+- **Service hotline**　4000-999-023 (Monday to Friday, 09:00–18:00, China Standard Time)
+- **Business email**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
+- **WeCom**　Scan the code below or visit the [BRT contact page](https://brtbeacon.cn/next/business).
+
+<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="BRT customer service on WeCom"></a>
 
 ## Partners
 
