@@ -1,12 +1,18 @@
 [![BRT indoor and outdoor wayfinding at Xi’an Olympic Sports Center](docs/readme/cover.webp)](https://brtbeacon.cn/)
 
-# BRT · Shopping mall map and store directory
+# Shopping mall navigation and indoor store directory · BRT
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map/blob/main/README.en.md)　·　[Official website](https://brtbeacon.cn/)
 
-[智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping and positioning technology in Chongqing, China. Its maps help visitors find their way around malls, hospitals and exhibition halls. Venue operators can use the same maps to locate staff and equipment.
+**How do shoppers find a particular store inside a mall?** This Vue 3 mobile app links the store directory to an indoor map. Browse by area, floor, category or initial, then select a branch to see its location and plan a walking route.
 
-[BRT mall wayfinding](https://brtbeacon.cn/next/solution/businessProposal) links a store directory to an indoor map. Shoppers can browse by area, floor, category or initial, then open a store card to locate that branch and plan a route. The home page also links to the car finder.
+[智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping, positioning and navigation tools. Explore [BRT mall wayfinding](https://brtbeacon.cn/next/solution/businessProposal).
+
+## How does mall navigation distinguish branches of the same brand?
+
+The [store card](src/views/home/components/HomeShopCard.vue) passes both the building ID and the point of interest to the map. Shoppers can choose the right building and floor, then use indoor positioning to start directions from their current location.
+
+The home page also links to the car finder. The parking navigation example below covers vacant spaces and driving directions.
 
 ## Live demo
 
@@ -40,7 +46,7 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 
 | Example | What you can learn |
 | --- | --- |
-| [Parking and vehicle lookup](https://github.com/Nanyou9/indoor-parking-navigation/blob/main/README.en.md) | Find spaces near facilities or locate a parked car |
+| [Parking navigation and car finder](https://github.com/Nanyou9/indoor-parking-navigation/blob/main/README.en.md) | Find spaces near facilities or locate a parked car |
 | [Touchscreen kiosks](https://github.com/Nanyou9/indoor-map-kiosk/blob/main/README.en.md) | Plan a route on a kiosk and continue on a phone |
 
 ## Partners

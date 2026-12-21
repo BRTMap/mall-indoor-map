@@ -1,12 +1,18 @@
 [![智石科技 · 西安奥体中心室内外导航](docs/readme/cover.webp)](https://brtbeacon.cn/)
 
-# BRT · 商场室内地图与品牌导购
+# 商场导航与室内地图导购 · BRT
 
 简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map/blob/main/README.md)　·　[智石科技官网](https://brtbeacon.cn/)
 
-[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)专注于数字空间技术，将室内地图与物联网定位结合起来。商场、医院和展馆可以在同一张地图上为访客提供找店、导诊和路线指引，也可以用它管理场内人员和资产。
+**商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把品牌列表、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
 
-[智石智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)把品牌目录与室内地图连接起来。顾客可以按区域、楼层、业态或首字母找店，点开门店卡片查看它在商场中的位置，再规划到店路线。首页还提供反向寻车入口。
+[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)。
+
+## 同一品牌有多家门店，如何导航到正确的一家？
+
+[门店卡片](src/views/home/components/HomeShopCard.vue)会把楼栋和地点标识一起传给地图。即使两家店同名，顾客也能按楼栋和楼层选择目的地。接入室内定位后，可从“我的位置”开始步行导航。
+
+顾客离店后还可以从首页进入反向寻车。需要空车位推荐和车行引导时，可查看下方的停车场导航示例。
 
 ## 线上体验
 
@@ -40,7 +46,7 @@ npm run dev
 
 | 选择示例 | 适合解决的问题 |
 | --- | --- |
-| [停车导航与反向寻车](https://github.com/Nanyou9/indoor-parking-navigation/blob/main/README.md) | 按设施查空位，按车牌找回车辆 |
+| [停车场导航与反向寻车](https://github.com/Nanyou9/indoor-parking-navigation/blob/main/README.md) | 按设施查空位，按车牌找回车辆 |
 | [触摸导引屏](https://github.com/Nanyou9/indoor-map-kiosk/blob/main/README.md) | 在导引屏上规划路线，扫码后在手机上继续导航 |
 
 ## 合作品牌
