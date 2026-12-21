@@ -2,7 +2,7 @@
 
 # Shopping mall navigation and indoor store directory · BRT
 
-[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map/blob/main/README.en.md)　·　[Official website](https://brtbeacon.cn/)
+[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map)　·　[Official website](https://brtbeacon.cn/)
 
 **How do shoppers find a particular store inside a mall?** This Vue 3 mobile app links the store directory to an indoor map. Browse by area, floor, category or initial, then select a branch to see its location and plan a walking route.
 
@@ -46,8 +46,8 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 
 | Example | What you can learn |
 | --- | --- |
-| [Parking navigation and car finder](https://github.com/Nanyou9/indoor-parking-navigation/blob/main/README.en.md) | Find spaces near facilities or locate a parked car |
-| [Touchscreen kiosks](https://github.com/Nanyou9/indoor-map-kiosk/blob/main/README.en.md) | Plan a route on a kiosk and continue on a phone |
+| [Parking navigation and car finder](https://github.com/Nanyou9/indoor-parking-navigation) | Find spaces near facilities or locate a parked car |
+| [Touchscreen kiosks](https://github.com/Nanyou9/indoor-map-kiosk) | Plan a route on a kiosk and continue on a phone |
 
 ## Partners
 
