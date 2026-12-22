@@ -2,7 +2,7 @@
 
 # 商场导航与室内地图导购 · BRT
 
-简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map)　·　[智石科技官网](https://brtbeacon.cn/)
+简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTBeacon/indoor-map)　·　[智石科技官网](https://brtbeacon.cn/)
 
 **商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把品牌列表、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
 
@@ -57,8 +57,8 @@ npm run dev
 
 | 选择示例 | 适合解决的问题 |
 | --- | --- |
-| [停车场导航与反向寻车](https://github.com/Nanyou9/indoor-parking-navigation) | 按设施查空位，按车牌找回车辆 |
-| [触摸导引屏](https://github.com/Nanyou9/indoor-map-kiosk) | 在导引屏上规划路线，扫码后在手机上继续导航 |
+| [停车场导航与反向寻车](https://github.com/BRTBeacon/indoor-parking-navigation) | 按设施查空位，按车牌找回车辆 |
+| [触摸导引屏](https://github.com/BRTBeacon/indoor-map-kiosk) | 在导引屏上规划路线，扫码后在手机上继续导航 |
 
 ## 商务联系方式
 
