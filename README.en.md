@@ -2,7 +2,7 @@
 
 # Shopping mall navigation and indoor store directory · BRT
 
-[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTBeacon/indoor-map)　·　[Official website](https://brtbeacon.cn/)
+[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTMap/indoor-map-examples)　·　[Official website](https://brtbeacon.cn/)
 
 **How do shoppers find a particular store inside a mall?** This Vue 3 mobile app links the store directory to an indoor map. Browse by area, floor, category or initial, then select a branch to see its location and plan a walking route.
 
@@ -12,7 +12,7 @@
 
 The [store card](src/views/home/components/HomeShopCard.vue) passes both the building ID and the point of interest to the map. Shoppers can choose the right building and floor, then use indoor positioning to start directions from their current location.
 
-The home page also links to the car finder. The parking navigation example below covers vacant spaces and driving directions.
+After shopping, visitors can open the car finder from the home page to locate their parked vehicle.
 
 ## Live demo
 
@@ -57,8 +57,8 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 
 | Example | What you can learn |
 | --- | --- |
-| [Parking navigation and car finder](https://github.com/BRTBeacon/indoor-parking-navigation) | Find spaces near facilities or locate a parked car |
-| [Touchscreen kiosks](https://github.com/BRTBeacon/indoor-map-kiosk) | Plan a route on a kiosk and continue on a phone |
+| [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) | Filter departments by floor and plan a walking route to a clinic |
+| [Exhibition wayfinding](https://github.com/BRTMap/exhibition-indoor-map) | Find booths on a phone or scan a QR code to open a kiosk route on mobile |
 
 ## Business enquiries
 

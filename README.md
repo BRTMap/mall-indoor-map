@@ -2,7 +2,7 @@
 
 # 商场导航与室内地图导购 · BRT
 
-简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTBeacon/indoor-map)　·　[智石科技官网](https://brtbeacon.cn/)
+简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTMap/indoor-map-examples)　·　[智石科技官网](https://brtbeacon.cn/)
 
 **商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把品牌列表、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
 
@@ -12,7 +12,7 @@
 
 [门店卡片](src/views/home/components/HomeShopCard.vue)会把楼栋和地点标识一起传给地图。即使两家店同名，顾客也能按楼栋和楼层选择目的地。接入室内定位后，可从“我的位置”开始步行导航。
 
-顾客离店后还可以从首页进入反向寻车。需要空车位推荐和车行引导时，可查看下方的停车场导航示例。
+购物结束后，顾客可以从首页进入反向寻车，查找停车位置。
 
 ## 线上体验
 
@@ -57,8 +57,8 @@ npm run dev
 
 | 选择示例 | 适合解决的问题 |
 | --- | --- |
-| [停车场导航与反向寻车](https://github.com/BRTBeacon/indoor-parking-navigation) | 按设施查空位，按车牌找回车辆 |
-| [触摸导引屏](https://github.com/BRTBeacon/indoor-map-kiosk) | 在导引屏上规划路线，扫码后在手机上继续导航 |
+| [医院科室导航](https://github.com/BRTMap/hospital-indoor-navigation) | 按楼层筛选科室，在地图上查看诊区并规划步行路线 |
+| [会展地图与展位查找](https://github.com/BRTMap/exhibition-indoor-map) | 在手机上查找展位，或在横屏导引屏上规划路线后扫码同步到手机 |
 
 ## 商务联系方式
 
