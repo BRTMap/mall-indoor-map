@@ -1,6 +1,4 @@
-[![BRT indoor and outdoor wayfinding at Xi’an Olympic Sports Center](docs/readme/cover.webp)](https://brtbeacon.cn/)
-
-# Shopping mall navigation and indoor store directory · BRT
+# Shopping mall navigation and indoor store directory.智石科技
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTMap/indoor-map-examples)　·　[Official website](https://brtbeacon.cn/)
 
