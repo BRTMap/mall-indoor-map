@@ -6,7 +6,7 @@
 
 **商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把品牌列表、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
 
-[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)。
+[智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)。
 
 ## 同一品牌有多家门店，如何导航到正确的一家？
 
