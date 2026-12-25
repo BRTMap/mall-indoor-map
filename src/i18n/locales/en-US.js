@@ -75,7 +75,8 @@ export default {
 		allCategories: "All Categories",
 		shopDirectory: "Shop directory",
 		closeFilters: "Close filters",
-		categoriesError: "Unable to load shop categories",
+		mallPromotion: "Fashion Shopping Centre, your ideal shopping destination",
+		shopsEmpty: "No matching shops",
 		regionsError: "Unable to load regions",
 		shopsError: "Unable to load shops",
 		retry: "Retry",
@@ -83,6 +84,8 @@ export default {
 		facilitiesError: "Unable to load service facilities",
 	},
 	map: {
+		editorLoadError: "Could not load editor content.",
+		editorPartialError: "Some editor content failed to load.",
 		poiDetailLoadError: "Could not load point information. Please try again.",
 		collection: "My Collection",
 		history: "History",

@@ -4,6 +4,13 @@ const rootURL = "https://brtmap.com";
 window.__BrtGlobalConfig__ = {
   // Service URL
   serviceURL: "./local-data",
+  // 项目签名默认读取 src/site.local.js 的 baseSign，也可在此覆盖。
+  // auto 跟随签名校验结果，仅显式指定 production 或 test 时覆盖发布源。
+  editorV6: {
+    enabled: true,
+    environment: "auto",
+    types: { models: true, topImages: true, textures: true },
+  },
   // 静态资源地址
   filesURL: "//files.brtmap.com",
   // debug
@@ -69,10 +76,5 @@ window.__BrtGlobalConfig__ = {
         return `${rootURL}/sdk/libs/vconsole.min.js`;
       },
     },
-    //
-    threejs: {
-      sdk: () => `${rootURL}/sdk/libs/three.min.js`,
-    },
-    // ...
   },
 };

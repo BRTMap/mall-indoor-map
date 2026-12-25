@@ -75,7 +75,8 @@ export default {
 		allCategories: "全部分类",
 		shopDirectory: "商铺列表",
 		closeFilters: "关闭筛选",
-		categoriesError: "商铺分类加载失败",
+		mallPromotion: "时尚购物中心，理想购物目的地",
+		shopsEmpty: "暂无符合条件的商铺",
 		regionsError: "区域加载失败",
 		shopsError: "商铺加载失败",
 		retry: "重试",
@@ -83,6 +84,8 @@ export default {
 		facilitiesError: "服务设施加载失败",
 	},
 	map: {
+		editorLoadError: "编辑器内容加载失败",
+		editorPartialError: "部分编辑器内容加载失败",
 		poiDetailLoadError: "点位信息加载失败，请重试",
 		collection: "我的收藏",
 		history: "历史记录",

@@ -172,11 +172,12 @@
 
 <script setup>
 import PageError from "@/components/page-error/Index.vue";
-import { computed, nextTick, onUnmounted, ref, Teleport, watch } from "vue";
+import { computed, nextTick, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import PoiRow from "./PoiRow.vue";
 import i18n from "@/i18n";
-import { extractDestinations, searchMapPois, searchHotPois, getHotSelected } from "@/api";
+import { extractDestinations, searchMapPois, searchHotPois, getHotSelected, findCategoryShops } from "@/api";
+import { categoryNames } from "./directoryCategories";
 import { useAppStore } from "@/pinia";
 import { $map, mapReady } from "@/brtmap";
 import { bottomStore } from "@/stores/bottomStore";
@@ -212,6 +213,8 @@ const pageSize = 20;
 const historyKey = `map-search-historys:${appStore.projectId}`;
 const locale = computed(() => i18n.global.locale);
 const isHotSearch = computed(() => routeParams.value.categoryId != null && routeParams.value.uniqueKey != null);
+const homeCategoryNames = computed(() => routeParams.value.pageSource === "home" && !isHotSearch.value
+  ? categoryNames.get(searchValue.value) : undefined);
 const hasKeyword = computed(() => Boolean(searchValue.value) || isHotSearch.value);
 const placeholder = computed(() => i18n.global.t('home.searchPlaceholder'));
 const loadMoreStatus = computed(() => {
@@ -356,6 +359,7 @@ const query = async (isClear = false) => {
 
   const id = ++requestId;
   const hotSearch = isHotSearch.value;
+  const names = homeCategoryNames.value;
   const params = getQueryParams();
   searchError.value = false;
   loading.value = true;
@@ -369,6 +373,14 @@ const query = async (isClear = false) => {
 
       const result = res?.result || {};
       const content = (hotSearch ? result.CONTENT : result.content) || [];
+      if (names && params.pageNo === 0 && Array.isArray(result.content) && !content.length) {
+        const shops = await findCategoryShops(appStore.projectId, names, () => requestId === id);
+        if (requestId !== id) return;
+        records.value = shops;
+        total.value = shops.length;
+        pageTotal.value = 1;
+        return;
+      }
       total.value = (hotSearch ? result.TOTAL_NUM : result.elemTotal) || 0;
       pageTotal.value = (hotSearch ? result.PAGE_TOTAL : result.pageTotal) || 0;
       records.value = pageIndex.value === 0 ? content : records.value.concat(content);
@@ -402,8 +414,10 @@ const clearSearch = () => {
 };
 
 const submit = () => {
-  routeParams.value = {};
-  routeSearchText = "";
+  if (!homeCategoryNames.value) {
+    routeParams.value = {};
+    routeSearchText = "";
+  }
   showBody();
   query(true);
 };
@@ -1105,7 +1119,13 @@ defineExpose({
     const searchText = options.searchText
       ? decodeURIComponent(Array.isArray(options.searchText) ? options.searchText[0] : options.searchText).trim()
       : "";
-    if (!searchText) routeSearchText = "";
+    if (!searchText) {
+      routeSearchText = "";
+      if (options.pageSource === "home" && options.searchVisible && !isHotSearch.value) {
+        searchValue.value = "";
+        resetResult();
+      }
+    }
     if (searchText && searchText === routeSearchText
       && options.categoryId === previousParams.categoryId
       && options.uniqueKey === previousParams.uniqueKey) return;

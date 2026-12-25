@@ -2,6 +2,10 @@
   <div :class="['map-page', { 'ar-navigating': arNavigating }]">
     <div ref="mapRef" class="map-container"></div>
     <PageError v-if="poiError">{{ poiError }}</PageError>
+    <PageError v-else-if="editorError">
+      {{ i18n.global.t(editorError) }}
+      <button type="button" @click="reloadEditorV6">{{ i18n.global.t("home.retry") }}</button>
+    </PageError>
     <p v-if="syncLoading" class="map-sync-status" role="status">
       {{ i18n.global.t("home.loading") }}
     </p>
@@ -58,6 +62,12 @@ import {
   requestCompassAuthorization,
 } from "@/brtmap";
 import { focusPoiOnMap } from "@/brtmap/map/route";
+import {
+  editorV6State,
+  reloadEditorV6,
+  startEditorV6,
+  stopEditorV6,
+} from "@/brtmap/map/editor-v6";
 import { getGuideScreenInfo, getPoiDetail } from "@/api";
 import { useAppStore } from "@/pinia";
 import components from "@/components";
@@ -84,8 +94,16 @@ const navigationEnded = ref(false);
 const searching = ref(false);
 const syncLoading = ref(false);
 const poiError = ref("");
+const editorError = computed(() => {
+  if (searching.value || routePlanningVisible.value || navigating.value || navigationEnded.value) return "";
+  const status = editorV6State.value?.status;
+  if (status === "ERROR") return "map.editorLoadError";
+  if (status === "DEGRADED") return "map.editorPartialError";
+  return "";
+});
+let active = true;
 let poiErrorTimer;
-let poiErrorMap;
+let pageMap;
 
 const clearPoiError = () => {
   window.clearTimeout(poiErrorTimer);
@@ -304,16 +322,25 @@ onMounted(async () => {
     // create map
     const { $dom, $map } = await createMap();
     await nextTick();
-    mapRef.value?.appendChild($dom);
+    if (!mapRef.value) {
+      destroyMap();
+      return;
+    }
+    mapRef.value.appendChild($dom);
     $map?.resize();
-    poiErrorMap = $map;
-    poiErrorMap?.on?.("poi.detail-error", showPoiError);
+    pageMap = $map;
+    pageMap.on("poi.detail-error", showPoiError);
+    if (active) startEditorV6(pageMap);
     await createLocation($map);
     if (route.path === "/map") requestCompassAuthorization();
-  } catch (error) {}
+  } catch (error) {
+    console.warn("[map setup]", error);
+  }
 });
 //
 onActivated(() => {
+  active = true;
+  if (pageMap) startEditorV6(pageMap);
   requestCompassAuthorization();
   searchRef.value?.query(route.query);
   handlePoiQuery(route.query).catch(() => {});
@@ -331,6 +358,8 @@ watch(
 );
 
 onDeactivated(() => {
+  active = false;
+  stopEditorV6();
   clearPoiError();
   poiQueryRequest += 1;
   if (syncLoading.value) handledPoiQueryKey = "";
@@ -351,7 +380,7 @@ onDeactivated(() => {
 
 onUnmounted(() => {
   clearPoiError();
-  poiErrorMap?.off?.("poi.detail-error", showPoiError);
+  pageMap?.off("poi.detail-error", showPoiError);
   window.removeEventListener("map-route-planning.show", showRoutePlanning);
   window.removeEventListener("map-route-planning.hide", hideRoutePlanning);
   window.removeEventListener("map-navi.prepare", showNavi);

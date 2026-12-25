@@ -42,11 +42,26 @@ export function getMapInitOptions(setting = {}, overrides = {}) {
   };
 }
 
+let restoreTestOverrides;
+
 export function configureMapSDK() {
-  // Preserve the SDK's default baseURL in production, including when api has one.
+  restoreTestOverrides?.();
+  restoreTestOverrides = null;
   const api = { ...Config.cdns.map.api };
   delete api.baseURL;
-  Object.assign(window.brtmap.Config, api);
+  const sdk = window.brtmap.Config;
+  Object.assign(sdk, api);
+  if (Config.serviceEnvironment !== 'test') return;
+
+  // 只撤销本次测试环境写入的配置，正式项目首次启动不写 SDK 域名。
+  const location = Config.cdns.location.api;
+  const navigation = Config.cdns.navigation.api;
+  const overrides = [[sdk, 'baseURL'], [location, 'baseURL'], [navigation, 'onlineVoiceURL']];
+  const defaults = overrides.map(([target, key]) => target[key]);
+  for (const [target, key] of overrides) target[key] = '//map-sdk-test.brtmap.com';
+  restoreTestOverrides = () => {
+    overrides.forEach(([target, key], index) => { target[key] = defaults[index]; });
+  };
 }
 
 export async function createMap(container, outdoorOpts, indoorOpts) {

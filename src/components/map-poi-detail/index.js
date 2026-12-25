@@ -1,5 +1,4 @@
 import { createApp, reactive } from "vue";
-import { reportPoiShare } from '@/modules/share/report';
 
 const instance = reactive({
   _promise: null,
@@ -11,13 +10,7 @@ const instance = reactive({
         const component = (await import("./Index.vue"))?.default;
         const element = document.createElement("div");
         document.body.appendChild(element);
-        instance.object = createApp(component, {
-          onShare: (poi) => {
-            Promise.resolve().then(() => reportPoiShare(poi)).catch(error => {
-              console.error('POI share report failed', error);
-            });
-          },
-        }).mount(element);
+        instance.object = createApp(component).mount(element);
       })();
     }
     return instance._promise;

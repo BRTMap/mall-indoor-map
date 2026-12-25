@@ -1,8 +1,7 @@
-import { computed, onScopeDispose, reactive, ref, watch } from "vue";
-import { getHomeBanners, getHomeRegions, getHotSelected, searchMapPois } from "@/api";
+import { onScopeDispose, reactive, ref, watch } from "vue";
+import { getHomeBanners, getHomeRegions, searchMapPois } from "@/api";
+import { categoryNames } from "@/modules/search/directoryCategories";
 
-export const homeKey = "home";
-const filterCategoryKey = "6";
 const pageSize = 20;
 
 function compareRegions(a, b) {
@@ -17,18 +16,6 @@ export function useHomeDirectory(appStore, buildingId) {
   const banners = ref([]);
   const bannerLoading = ref(true);
   const bannerError = ref(false);
-  const categories = ref([]);
-  const categoriesLoading = ref(true);
-  const categoriesError = ref(false);
-  const configuredFilterCategories = ref([]);
-  const configuredFilterLoading = ref(true);
-  const configuredFilterError = ref(false);
-  const filterCategories = computed(() => configuredFilterCategories.value.length
-    ? configuredFilterCategories.value
-    : categories.value);
-  const filterCategoriesLoading = computed(() => !filterCategories.value.length
-    && (configuredFilterLoading.value || categoriesLoading.value));
-  const filterCategoriesError = computed(() => configuredFilterError.value || categoriesError.value);
   const regions = ref([]);
   const regionsError = ref(false);
   const records = ref([]);
@@ -60,33 +47,10 @@ export function useHomeDirectory(appStore, buildingId) {
   watch([() => appStore.projectId, buildingId], ([projectId, id], _, onCleanup) => {
     let current = true;
     onCleanup(() => { current = false; });
-    categories.value = [];
-    configuredFilterCategories.value = [];
+    selection.category = "";
     regions.value = [];
-    categoriesError.value = false;
-    configuredFilterError.value = false;
     regionsError.value = false;
-    categoriesLoading.value = Boolean(projectId && id);
-    configuredFilterLoading.value = categoriesLoading.value;
     if (!projectId || !id) return;
-
-    getHotSelected(projectId, id, homeKey).then(response => {
-      if (response?.code !== 0 || !response.result) throw new Error("Invalid category response");
-      if (current) categories.value = response.result.RECOMMENDS ?? [];
-    }).catch(() => {
-      if (current) categoriesError.value = true;
-    }).finally(() => {
-      if (current) categoriesLoading.value = false;
-    });
-
-    getHotSelected(projectId, id, filterCategoryKey).then(response => {
-      if (response?.code !== 0 || !response.result) throw new Error("Invalid filter category response");
-      if (current) configuredFilterCategories.value = response.result.RECOMMENDS ?? [];
-    }).catch(() => {
-      if (current) configuredFilterError.value = true;
-    }).finally(() => {
-      if (current) configuredFilterLoading.value = false;
-    });
 
     getHomeRegions(projectId, id).then(response => {
       if (response?.code !== 0 || !Array.isArray(response.result)) throw new Error("Invalid region response");
@@ -103,30 +67,36 @@ export function useHomeDirectory(appStore, buildingId) {
   async function loadShops() {
     if (loading.value || !hasMore.value || !appStore.projectId) return;
     const version = queryVersion;
+    const names = categoryNames.get(selection.category);
     const params = {
       sort: "PINYIN_INITIALS",
       regionId: selection.region,
       pinyinInitials: selection.letter,
-      pageNo: page,
-      pageSize,
+      pageSize: names ? 100 : pageSize,
     };
-    if (selection.category) params.groupV2Ids = [String(selection.category)];
     loading.value = true;
     error.value = false;
     try {
-      const response = await searchMapPois(appStore.projectId, params);
-      if (version !== queryVersion) return;
-      const result = response?.result;
-      if (response?.code !== 0 || !Array.isArray(result?.content)) throw new Error("Invalid shop response");
       const seen = new Set(records.value.map(poi => poi.POI_ID));
-      const next = result.content.filter(poi => {
-        if (!poi.POI_ID || seen.has(poi.POI_ID)) return false;
-        seen.add(poi.POI_ID);
-        return true;
-      });
-      records.value = records.value.concat(next);
-      page++;
-      hasMore.value = result.content.length > 0 && page < Number(result.pageTotal);
+      // 接口按区域和首字母分页，当前页没有同类商铺时继续查下一页。
+      do {
+        const response = await searchMapPois(appStore.projectId, { ...params, pageNo: page });
+        if (version !== queryVersion) return;
+        const result = response?.result;
+        if (response?.code !== 0 || !Array.isArray(result?.content)) throw new Error("Invalid shop response");
+        const next = result.content.filter(poi => {
+          if (names && !names.has(poi.CATEGORY_NAME?.trim())) return false;
+          if (!poi.POI_ID || seen.has(poi.POI_ID)) return false;
+          seen.add(poi.POI_ID);
+          return true;
+        });
+        page++;
+        hasMore.value = result.content.length > 0 && page < Number(result.pageTotal);
+        if (next.length) {
+          records.value = records.value.concat(next);
+          break;
+        }
+      } while (hasMore.value);
     } catch {
       if (version === queryVersion) error.value = true;
     } finally {
@@ -146,8 +116,7 @@ export function useHomeDirectory(appStore, buildingId) {
   onScopeDispose(() => { queryVersion++; });
 
   return {
-    banners, bannerLoading, bannerError, categories, categoriesLoading, categoriesError,
-    filterCategories, filterCategoriesLoading, filterCategoriesError,
+    banners, bannerLoading, bannerError,
     regions, regionsError, records, selection, loading, error, hasMore, loadShops,
   };
 }

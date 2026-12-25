@@ -20,15 +20,6 @@
         >
           <i class="brt-icon brt-shoucang"></i>
         </button>
-        <button
-          type="button"
-          class="btn"
-          :aria-label="t('poiShare.share')"
-          :disabled="sharing"
-          @click="onShare"
-        >
-          <i class="brt-icon brt-fenxiang6"></i>
-        </button>
         <button type="button" class="btn" @click="close">
           <i class="brt-icon brt-guanbi3"></i>
         </button>
@@ -121,11 +112,9 @@ import { $dom, $map } from "@/brtmap/map";
 import { $locatePoint } from "@/brtmap/location";
 import { TouchSlider } from "@/modules/search/touch-slider";
 import { bottomStore } from "@/stores/bottomStore";
-import pinia, { useAppStore, useCollectionStore } from "@/pinia";
-import { Share } from '@/modules/share';
+import { useCollectionStore } from "@/pinia";
 
 const collectionStore = useCollectionStore();
-const emit = defineEmits(["share"]);
 
 const visible = ref(false);
 const poi = ref(null);
@@ -390,38 +379,6 @@ const toggleCollection = () => {
   );
 };
 
-const sharing = ref(false);
-const onShare = async () => {
-  const current = poi.value;
-  if (!current || sharing.value) return;
-  const project = useAppStore(pinia).project;
-  const english = locale.value === "en";
-  const name = english ? current.NAME_EN || current.EN : current.NAME;
-  const buildingName = english
-    ? current.BUILDING_EN || current.addressEn || project?.nameEn
-    : current.BUILDING_NAME || current.address || project?.name;
-  const sharePath = globalThis.location.href.split("#")[0].split("?")[0];
-  sharing.value = true;
-  try {
-    await Share.toPage({
-      buildingName,
-      poiName: name,
-      poiId: current.POI_ID,
-      floorName: current.FLOOR_NAME,
-      title: `${name} - ${current.FLOOR_NAME}`,
-      path: `${sharePath}#/map?type=1&poiId=${encodeURIComponent(current.POI_ID)}&t=${Date.now()}`,
-      imageUrl: "",
-      poi: current,
-    });
-    emit("share", current);
-  } catch (error) {
-    console.error('POI share failed', error);
-    showMessage(error?.code === 'WECHAT_MINI_PROGRAM' ? error.message : t('poiShare.failed'));
-  } finally {
-    sharing.value = false;
-  }
-};
-
 const goHere = () => {
   window.dispatchEvent(
     new CustomEvent("map-poi-detail.goto", {
@@ -582,7 +539,7 @@ defineExpose({
   min-width: 0;
 
   > h2 {
-    max-width: calc(100% - 130px);
+    max-width: calc(100% - 88px);
     margin: 0;
     color: var(--brt-text-color, #232323);
     font-size: 18px;

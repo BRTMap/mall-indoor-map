@@ -26,9 +26,17 @@ instance.interceptors.response.use(response => {
   // 只返回响应数据
   return response.data;
 }, error => {
-  // 对响应错误做点什么
+  // 在提取响应正文前判断 HTTP 状态，文件服务的 404 正文可能是 XML。
+  if (error.config?.ignoreNotFound && error.response?.status === 404) return null;
   return Promise.reject(error.response?.data || error);
 });
+
+export function getOptionalOnlineResource(url) {
+  return instance.get(url, {
+    adapter: axios.defaults.adapter,
+    ignoreNotFound: true,
+  });
+}
 
 // export instance
 export default instance;

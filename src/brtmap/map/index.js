@@ -8,6 +8,7 @@ import { createAMap } from "./amap";
 import { createBMap } from "./bmap";
 import { createGMap } from "./gmap";
 import { bindPoiClick } from "./poi-click";
+import { stopEditorV6 } from "./editor-v6";
 import { createRoute, destroyRoute } from "./route";
 // location
 import { $loc, locationReady } from "@/brtmap/location";
@@ -162,18 +163,20 @@ export async function createMap(outdoorOpts, indoorOpts) {
   createRoute($map, { mapSetting, routeWayPoints });
   disposePoiClickControl = bindPoiClick($map, $worldMap);
 
-  $map.on("click", (event) => {
-    if (!event?.poi) return;
+  const map = $map;
+  map.on("click", (event) => {
+    if ($map !== map || !event?.poi) return;
     event.getDetail = () => loadPoiDetail(event.poi);
     $map.emit("poi.click", event);
   });
 
-  $map.mapReady(() => {
+  map.mapReady(() => {
+    if ($map !== map) return;
     $map.resize();
     window.dispatchEvent(new CustomEvent("brtmap.ready"));
     // 加载debug
     locationReady(() => {
-      if (Config.debug) createDebugLog($map, $loc);
+      if ($map === map && Config.debug) createDebugLog(map, $loc);
     });
   });
 
@@ -181,12 +184,13 @@ export async function createMap(outdoorOpts, indoorOpts) {
 }
 
 export function destroyMap() {
+  stopEditorV6();
   disposePoiClickControl?.();
   disposePoiClickControl = null;
   destroyRoute();
-  $map?.destroy();
+  const map = $map;
+  const worldMap = $worldMap;
   $map = null;
-  $worldMap?.destroy?.();
   $worldMap = null;
   $dom?.parentNode?.removeChild($dom);
   $dom = null;
@@ -195,4 +199,13 @@ export function destroyMap() {
   mapSetting = null;
   outdoorSetting = null;
   poiDetailPromises.clear();
+
+  const dispose = () => {
+    map?.destroy();
+    worldMap?.destroy?.();
+  };
+  // 3.2.1 的标签碰撞回调延后 500ms 执行，destroy 会清空地图全部方法。
+  // 插件、DOM 和宿主引用已同步释放，仅让旧 SDK 完成排队的绘制。
+  if (map && window.brtmap.version === "3.2.1") window.setTimeout(dispose, 600);
+  else dispose();
 }

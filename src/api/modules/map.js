@@ -1,5 +1,5 @@
 import Config from "@/config";
-import request from "@/api/request";
+import request, { getOptionalOnlineResource } from "@/api/request";
 
 const isAbsoluteURL = (url = "") => /^(https?:)?\/\//.test(url);
 
@@ -20,11 +20,11 @@ export function getMapModels(buildingId = "", updateTime = Date.now()) {
   if (!buildingId) return Promise.resolve([]);
 
   const fileURL = Config.filesURL;
-  const environment = window.location.hostname.includes("b-test") ? "t" : "p";
+  const environment = Config.serviceEnvironment === "test" ? "t" : "p";
   const timestamp = updateTime ?? Date.now();
   const url = `${fileURL}/resource/editor/${encodeURIComponent(buildingId)}/model/${environment}/map-models.json?t=${timestamp}`;
 
-  return request(url).then((response) => (response?.records || []).map((item) => ({
+  return getOptionalOnlineResource(url).then((response) => (response?.records || []).map((item) => ({
     ...item,
     buildingID: item.buildingID || buildingId,
     model_url: item.model_url && !isAbsoluteURL(item.model_url)
@@ -37,11 +37,11 @@ export function getMapStickers(buildingId = "", updateTime = Date.now()) {
   if (!buildingId) return Promise.resolve([]);
 
   const fileURL = Config.filesURL;
-  const environment = window.location.hostname.includes("b-test") ? "t" : "p";
+  const environment = Config.serviceEnvironment === "test" ? "t" : "p";
   const timestamp = updateTime ?? Date.now();
   const root = `${fileURL}/resource/editor/${encodeURIComponent(buildingId)}/st/${environment}`;
 
-  return request(`${root}/map-stickers.json?t=${timestamp}`).then((response) => (response?.datas || []).map((item) => ({
+  return getOptionalOnlineResource(`${root}/map-stickers.json?t=${timestamp}`).then((response) => (response?.datas || []).map((item) => ({
     ...item,
     buildingID: item.buildingID || buildingId,
     extendStr: typeof item.extendStr === "string" ? JSON.parse(item.extendStr) : item.extendStr,

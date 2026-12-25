@@ -10,41 +10,43 @@
           <i class="brt-icon brt-locate-on" aria-hidden="true"></i>
           {{ t("home.currentLocation") }}
         </RouterLink>
-        <RouterLink class="shortcut" to="/find-car">
+        <RouterLink v-if="hasFindCar" class="shortcut" to="/find-car">
           <i class="brt-icon brt-car" aria-hidden="true"></i>
           {{ t("home.parkingShortcut") }}
         </RouterLink>
       </header>
 
       <div ref="scrollArea" class="home-content" :class="{ 'filter-open': activeFilter }">
-        <section :aria-label="t('home.allCategories')" :aria-busy="categoriesLoading">
-          <div v-if="categoriesLoading" class="state" role="status">{{ t("home.loading") }}</div>
-          <PageError v-else-if="categoriesError">{{ t("home.categoriesError") }}</PageError>
-          <ul v-else-if="categories.length" class="category-grid">
-            <li v-for="category in categories" :key="category.ID">
-              <button type="button" @click="openSearch(category)">
+        <section :aria-label="t('home.allCategories')">
+          <ul class="category-grid">
+            <li v-for="{ name, image } in directoryCategories" :key="name">
+              <button type="button" @click="openSearch(name)">
                 <span class="category-icon">
-                  <img v-if="category.IMAGE_URL" :src="category.IMAGE_URL" alt="" />
+                  <img :src="image" alt="" />
                 </span>
-                <span>{{ categoryName(category) }}</span>
+                <span>{{ name }}</span>
               </button>
             </li>
           </ul>
         </section>
 
-        <div v-if="bannerLoading || bannerError || banners.length" class="banner" :aria-busy="bannerLoading">
+        <div class="banner" :aria-busy="bannerLoading">
           <div v-if="bannerLoading" class="state" role="status">{{ t("home.loading") }}</div>
-          <PageError v-else-if="bannerError">{{ t("home.bannerError") }}</PageError>
           <Swiper
             v-else-if="banners.length"
             :modules="[Autoplay]"
-            :autoplay="banners.length > 1 ? { delay: 5000, disableOnInteraction: false } : false"
-            :loop="banners.length > 1"
+            :autoplay="{ delay: 5000, disableOnInteraction: false }"
+            loop
           >
+            <SwiperSlide>
+              <img :src="mallPromotion" :alt="t('home.mallPromotion')" />
+            </SwiperSlide>
             <SwiperSlide v-for="banner in banners" :key="banner.id || banner.previewImgUrl">
               <img :src="banner.previewImgUrl" :alt="banner.name || ''" />
             </SwiperSlide>
           </Swiper>
+          <img v-else :src="mallPromotion" :alt="t('home.mallPromotion')" />
+          <PageError v-if="bannerError">{{ t("home.bannerError") }}</PageError>
         </div>
 
         <section ref="directory" class="directory" :class="{ 'filter-open': activeFilter }" :aria-label="t('home.shopDirectory')">
@@ -69,8 +71,6 @@
                 </button>
               </li>
               <PageError v-if="openFilter.key === 'region' && regionsError">{{ t("home.regionsError") }}</PageError>
-              <li v-if="openFilter.key === 'category' && filterCategoriesLoading" class="state" role="status">{{ t("home.loading") }}</li>
-              <PageError v-else-if="openFilter.key === 'category' && filterCategoriesError">{{ t("home.categoriesError") }}</PageError>
             </ul>
           </div>
           <ul v-if="records.length" class="shop-grid">
@@ -83,6 +83,7 @@
             {{ t("home.shopsError") }}
             <button type="button" @click="loadShops">{{ t("home.retry") }}</button>
           </PageError>
+          <div v-else-if="!records.length && !hasMore" class="state">{{ t("home.shopsEmpty") }}</div>
           <div v-if="hasMore && !error" ref="loadMarker" class="load-marker" aria-hidden="true"></div>
         </section>
       </div>
@@ -101,16 +102,20 @@ import "swiper/css";
 import { useAppStore } from "@/pinia";
 import i18n from "@/i18n";
 import allCategoriesIcon from "@/assets/home/menu-all.png";
+import mallPromotion from "@/assets/home/mall-promotion.png";
 import HomeShopCard from "./components/HomeShopCard.vue";
-import { homeKey, useHomeDirectory } from "./useHomeDirectory";
+import { directoryCategories } from "@/modules/search/directoryCategories";
+import { useHomeDirectory } from "./useHomeDirectory";
 
 const router = useRouter();
 const appStore = useAppStore();
 const { t } = i18n.global;
 const buildingId = computed(() => appStore.project?.building?.id);
+const hasFindCar = computed(() =>
+  appStore.project?.functions?.some(item => item.code === "find-car" && item.id)
+);
 const {
-  banners, bannerLoading, bannerError, categories, categoriesLoading, categoriesError,
-  filterCategories, filterCategoriesLoading, filterCategoriesError,
+  banners, bannerLoading, bannerError,
   regions, regionsError, records, selection, loading, error, hasMore, loadShops,
 } = useHomeDirectory(appStore, buildingId);
 const activeFilter = ref(null);
@@ -119,8 +124,6 @@ const directory = ref(null);
 const loadMarker = ref(null);
 const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 
-const categoryName = (item) =>
-  (i18n.global.locale === "en" && item.CATEGORY_EN) || item.CATEGORY_NAME;
 const filters = computed(() => [
   {
     key: "region",
@@ -136,12 +139,7 @@ const filters = computed(() => [
     key: "category",
     options: [
       { value: "", label: t("home.allCategories"), image: allCategoriesIcon },
-      ...filterCategories.value.map(item => ({
-        value: item.ID,
-        label: categoryName(item),
-        image: item.IMAGE_URL,
-        isFacility: item.CATEGORY_NAME === '公共设施',
-      })),
+      ...directoryCategories.map(({ name, image }) => ({ value: name, label: name, image })),
     ],
   },
   {
@@ -151,25 +149,14 @@ const filters = computed(() => [
 ]);
 const openFilter = computed(() => filters.value.find(filter => filter.key === activeFilter.value));
 
-function openSearch(category) {
-  const query = { searchVisible: "1", pageSource: homeKey, t: Date.now() };
-  if (category) {
-    Object.assign(query, {
-      searchText: categoryName(category),
-      categoryId: category.ID,
-      uniqueKey: homeKey,
-      searchType: "3",
-    });
-  }
+function openSearch(searchText) {
+  const query = { searchVisible: "1", pageSource: "home", t: Date.now() };
+  if (searchText) Object.assign(query, { searchText, searchType: "1" });
   router.push({ path: "/map", query });
 }
 
-function selectOption(key, { value, isFacility }) {
+function selectOption(key, { value }) {
   activeFilter.value = null;
-  if (isFacility) {
-    openSearch();
-    return;
-  }
   if (selection[key] === value) return;
   selection[key] = value;
   const root = scrollArea.value;
@@ -408,7 +395,6 @@ onDeactivated(() => { activeFilter.value = null; });
       padding: 0 4px;
       text-align: center;
     }
-    .state { grid-column: 1 / -1; }
   }
 
   &.category img { width: 30px; height: 30px; object-fit: contain; }

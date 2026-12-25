@@ -1,4 +1,8 @@
-// Project metadata and POIs are local. Product endpoints always use the network.
+import Config from '@/config';
+
+// 本地授权快照仅用于匹配项目、建筑和环境的原有数据，不能参与签名校验。
+const localData = Config.serviceURL === './local-data';
+let currentProject;
 const cache = new Map();
 function read(name) {
   if (!cache.has(name)) {
@@ -13,10 +17,16 @@ function read(name) {
   return cache.get(name);
 }
 
-export async function getProject() {
-  const project = await read('project');
-  if (project.code !== 0 || !project.result?.building?.id) throw new Error('本地项目数据不完整');
-  return structuredClone(project);
+export function selectProject(project) {
+  currentProject = project;
+}
+
+async function hasMatchingSnapshot() {
+  if (!localData || !currentProject) return false;
+  const snapshot = await read('project').catch(() => null);
+  return snapshot?.productApiOrigin === Config.serviceURL &&
+    snapshot.result?.id === currentProject.id &&
+    snapshot.result?.building?.id === currentProject.building.id;
 }
 
 const normalize = value => String(value ?? '').trim().toLowerCase();
@@ -88,9 +98,10 @@ const productPath = /^\/(?:c-client\/(?:h5-template|v5)\/product|guide-screen\/(
 
 export function snapshotAdapter(networkAdapter) {
   return async config => {
+    if (config.url === '/saas/atom/projects:findBySign') return networkAdapter(config);
     const match = productPath.exec(config.url);
     if (match || config.brandList) {
-      const { productApiOrigin, result } = await read('project');
+      const result = currentProject;
       if (match) {
         const id = decodeURIComponent(match[1]);
         const products = [...(result?.applications ?? []), ...(result?.functions ?? [])];
@@ -103,27 +114,23 @@ export function snapshotAdapter(networkAdapter) {
         const list = config.method === 'post' && config.url === base + 'v2/search/poi';
         if (!filters && !list) throw new Error('品牌接口与当前项目不匹配');
       }
-      const origin = new URL(productApiOrigin);
-      if (origin.protocol !== 'https:' || origin.origin !== productApiOrigin) {
-        throw new Error('请在 project.json 配置有效的 HTTPS 产品接口地址');
-      }
-      const request = { ...config, baseURL: origin.origin };
       // The brand list POST is a read-only query.
       const canRetry = config.brandList || (config.method === 'get' &&
         !config.url.includes('/find-car/') && !config.url.includes('/played-report'));
-      if (!canRetry) return networkAdapter(request);
-      if (!request.timeout) request.timeout = 15000;
+      if (!canRetry) return networkAdapter(config);
+      if (!config.timeout) config.timeout = 15000;
       try {
-        return await networkAdapter(request);
+        return await networkAdapter(config);
       } catch (error) {
         if (error.response || config.signal?.aborted ||
             (error.message !== 'Network Error' && error.code !== 'ECONNABORTED')) throw error;
         await new Promise(resolve => setTimeout(resolve, 400));
         if (config.signal?.aborted) throw error;
         config.cancelToken?.throwIfRequested();
-        return networkAdapter(request);
+        return networkAdapter(config);
       }
     }
+    if (!await hasMatchingSnapshot()) return networkAdapter(config);
     const data = structuredClone(await resolve(config));
     return { data, status: 200, statusText: 'OK', headers: {}, config };
   };

@@ -67,13 +67,10 @@ onBeforeUnmount(() => observer?.disconnect());
   background: #fff;
 }
 .shop-image {
-  display: grid;
-  place-items: center;
-  height: 108px;
-  padding: 10px;
-  img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  height: 98px;
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
-.shop-info { padding: 6px 10px 7px; }
+.shop-info { padding: 16px 10px 7px; }
 .shop-name {
   overflow: hidden;
   font-size: 15px;

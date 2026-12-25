@@ -1,4 +1,5 @@
 import { GetParams } from "brt-utils";
+import site from "./site";
 // root
 const rootURL = "https://brtmap.com";
 // config
@@ -11,6 +12,7 @@ const Config = {
   language: "zh",
   // 基础应用代码
   baseCode: "c-client",
+  baseSign: site.baseSign,
   // debug
   debug: null,
   // cdns
