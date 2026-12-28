@@ -1,4 +1,4 @@
-# Shopping mall navigation and indoor store directory.智石科技
+# Shopping mall navigation and indoor store directory.智石科技(BRT)
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTMap/indoor-map-examples)　·　[Official website](https://brtbeacon.cn/)
 
