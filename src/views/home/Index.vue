@@ -10,21 +10,27 @@
           <i class="brt-icon brt-locate-on" aria-hidden="true"></i>
           {{ t("home.currentLocation") }}
         </RouterLink>
-        <RouterLink v-if="hasFindCar" class="shortcut" to="/find-car">
-          <i class="brt-icon brt-car" aria-hidden="true"></i>
-          {{ t("home.parkingShortcut") }}
-        </RouterLink>
+        <button
+          class="shortcut language-switch"
+          type="button"
+          :aria-label="english ? '切换为中文 (CN)' : 'Switch to English (EN)'"
+          :lang="english ? 'zh' : 'en'"
+          @click="changeLanguage"
+        >
+          <i :class="['brt-icon', english ? 'brt-zhongwen' : 'brt-EN1']" aria-hidden="true"></i>
+          {{ english ? "CN" : "EN" }}
+        </button>
       </header>
 
       <div ref="scrollArea" class="home-content" :class="{ 'filter-open': activeFilter }">
         <section :aria-label="t('home.allCategories')">
-          <ul class="category-grid">
-            <li v-for="{ name, image } in directoryCategories" :key="name">
-              <button type="button" @click="openSearch(name)">
+          <ul class="category-grid" :lang="i18n.global.locale">
+            <li v-for="{ value, label, image } in categories" :key="value">
+              <button type="button" @click="openSearch(value)">
                 <span class="category-icon">
                   <img :src="image" alt="" />
                 </span>
-                <span>{{ name }}</span>
+                <span>{{ label }}</span>
               </button>
             </li>
           </ul>
@@ -110,10 +116,11 @@ import { useHomeDirectory } from "./useHomeDirectory";
 const router = useRouter();
 const appStore = useAppStore();
 const { t } = i18n.global;
+const english = computed(() => i18n.global.locale === "en");
+const categories = computed(() => directoryCategories.map(({ name, nameEn, image }) => ({
+  value: name, label: english.value ? nameEn : name, image,
+})));
 const buildingId = computed(() => appStore.project?.building?.id);
-const hasFindCar = computed(() =>
-  appStore.project?.functions?.some(item => item.code === "find-car" && item.id)
-);
 const {
   banners, bannerLoading, bannerError,
   regions, regionsError, records, selection, loading, error, hasMore, loadShops,
@@ -131,7 +138,7 @@ const filters = computed(() => [
       { value: "", label: t("home.allRegions") },
       ...regions.value.map(item => ({
         value: item.REGION_ID,
-        label: (i18n.global.locale === "en" && item.REGION_EN) || item.REGION_NAME,
+        label: (english.value && item.REGION_EN) || item.REGION_NAME,
       })),
     ],
   },
@@ -139,7 +146,7 @@ const filters = computed(() => [
     key: "category",
     options: [
       { value: "", label: t("home.allCategories"), image: allCategoriesIcon },
-      ...directoryCategories.map(({ name, image }) => ({ value: name, label: name, image })),
+      ...categories.value,
     ],
   },
   {
@@ -148,6 +155,10 @@ const filters = computed(() => [
   },
 ]);
 const openFilter = computed(() => filters.value.find(filter => filter.key === activeFilter.value));
+
+function changeLanguage() {
+  i18n.global.locale = english.value ? "zh" : "en";
+}
 
 function openSearch(searchText) {
   const query = { searchVisible: "1", pageSource: "home", t: Date.now() };
@@ -241,6 +252,13 @@ onDeactivated(() => { activeFilter.value = null; });
   white-space: nowrap;
   i { font-size: 16px; line-height: 18px; }
 }
+.language-switch {
+  min-width: 36px;
+  min-height: 44px;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+}
 .home-content {
   flex: 1;
   min-height: 0;
@@ -271,6 +289,16 @@ onDeactivated(() => { activeFilter.value = null; });
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  &:lang(en) button {
+    gap: 5px;
+    font-size: 12px;
+    line-height: 14px;
+    > span:last-child {
+      height: 28px;
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 }
 .category-icon {

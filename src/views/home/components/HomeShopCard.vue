@@ -98,5 +98,6 @@ onBeforeUnmount(() => observer?.disconnect());
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.shop-meta > span:empty + .shop-category { max-width: calc(100% - 4px); }
 .room { color: #6d6d6d; font-size: 12px; line-height: 19px; }
 </style>

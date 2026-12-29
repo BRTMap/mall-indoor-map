@@ -8,7 +8,6 @@ import menu06 from "@/assets/home/menu-06.png";
 export const commonFunctions = [
   { key: 'map', label: 'home.mapNavigation', path: '/map' },
   { key: 'brand', label: 'home.brandSearch', path: '/brand-list' },
-  { key: 'parking', label: 'home.findCar', path: '/find-car' },
   { key: 'baby', label: 'home.babyService', path: '/nursing-room' },
 ].map((item, index) => ({ ...item, icon: item.icon || `//brtmap.com/prod/nav/app/v5/assets/images/home/menu${index + 1}.png` }));
 
@@ -88,11 +87,5 @@ export const moreItems = [
     icon: menu01,
     label: { zh: "收藏", en: "Collection" },
     route: { path: "/collection" },
-  },
-  {
-    key: "findCar",
-    icon: menu05,
-    label: { zh: "停/寻车", en: "Find Car" },
-    route: { path: "/find-car" },
   },
 ];

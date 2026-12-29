@@ -70,12 +70,6 @@
                 },
                 {
                     "type": "inner",
-                    "path": "~/find-car",
-                    "html-zh": "<img src='${assets}/images/home/menu-03.png'><span>智能寻车</span>",
-                    "html-en": "<img src='${assets}/images/home/menu-03.png'><span>Find car</span>"
-                },
-                {
-                    "type": "inner",
                     "path": "~/parking-reserve",
                     "html-zh": "<img src='${assets}/images/home/menu-04.png'><span>VIP车位预约</span>",
                     "html-en": "<img src='${assets}/images/home/menu-04.png'><span>Parking reserve</span>"

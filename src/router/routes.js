@@ -46,14 +46,10 @@ export const routes = [
     component: () => import("@/views/map/Index.vue"),
   },
 
+  { path: "/find-car", redirect: "/home" },
   // Collection
-  {
-    path: "/find-car",
-    component: () => import("@/views/find-car/Index.vue"),
-  },
   {
     path: "/collection",
     component: () => import("@/views/collection/Index.vue"),
   },
-  // Find Car
 ];

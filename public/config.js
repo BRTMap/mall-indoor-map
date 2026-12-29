@@ -33,9 +33,9 @@ window.__BrtGlobalConfig__ = {
     dracoDecoder: {
       sdk: () => `${rootURL}/sdk/libs/draco/`,
     },
-    // 地图
+    // 地图编辑器 EditorV6 要求 BRT Map 3.2.1。
     map: {
-      sdk: () => `${rootURL}/sdk/map/latest/brtmap.min.js?v=1`,
+      sdk: () => `${rootURL}/sdk/map/v3.2.1/brtmap.min.js`,
       // sdk: () => "//127.0.0.1:4001/dist/brtmap.dev.js",
       api: {
         baseURL: "//map-sdk.brtmap.com",
@@ -58,11 +58,6 @@ window.__BrtGlobalConfig__ = {
         // 语音合成
         onlineVoiceURL: "//map-sdk.brtmap.com",
       },
-    },
-    // AR导航
-    arNavi: {
-      sdk: () => `${rootURL}/sdk/ar-navi/beta/brtmap.arnavi.min.js?v=1`,
-      // sdk: () => "//127.0.0.1:4004/dist/brtmap.arnavi.dev.js"
     },
     // debug log
     debuglog: {

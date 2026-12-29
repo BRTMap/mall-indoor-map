@@ -1,10 +1,12 @@
 <template>
-  <div :class="['map-page', { 'ar-navigating': arNavigating }]">
+  <div class="map-page">
     <div ref="mapRef" class="map-container"></div>
     <PageError v-if="poiError">{{ poiError }}</PageError>
     <PageError v-else-if="editorError">
       {{ i18n.global.t(editorError) }}
-      <button type="button" @click="reloadEditorV6">{{ i18n.global.t("home.retry") }}</button>
+      <button type="button" @click="reloadEditorV6">
+        {{ i18n.global.t("home.retry") }}
+      </button>
     </PageError>
     <p v-if="syncLoading" class="map-sync-status" role="status">
       {{ i18n.global.t("home.loading") }}
@@ -25,7 +27,10 @@
       <FloorControl v-show="!navigating && !navigationEnded && !searching" />
     </MapControlTransition>
     <MapControlTransition direction="right">
-      <LocateButton ref="locateButtonRef" v-show="!navigating && !navigationEnded && !searching" />
+      <LocateButton
+        ref="locateButtonRef"
+        v-show="!navigating && !navigationEnded && !searching"
+      />
     </MapControlTransition>
     <MapControlTransition direction="top">
       <MapSearch
@@ -89,13 +94,18 @@ const searchRef = ref(null);
 const locateButtonRef = ref(null);
 const routePlanningVisible = ref(false);
 const navigating = ref(false);
-const arNavigating = ref(false);
 const navigationEnded = ref(false);
 const searching = ref(false);
 const syncLoading = ref(false);
 const poiError = ref("");
 const editorError = computed(() => {
-  if (searching.value || routePlanningVisible.value || navigating.value || navigationEnded.value) return "";
+  if (
+    searching.value ||
+    routePlanningVisible.value ||
+    navigating.value ||
+    navigationEnded.value
+  )
+    return "";
   const status = editorV6State.value?.status;
   if (status === "ERROR") return "map.editorLoadError";
   if (status === "DEGRADED") return "map.editorPartialError";
@@ -136,21 +146,18 @@ const hideRoutePlanning = () => {
   routePlanningVisible.value = false;
   showSearch();
 };
-const showNavi = (event) => {
+const showNavi = () => {
   navigating.value = true;
-  arNavigating.value = event?.detail?.type === "ar";
   searchRef.value?.bodyHide();
   nextTick(() => mapReady((map) => map?.resize?.()));
 };
 const hideNavi = () => {
   navigating.value = false;
-  arNavigating.value = false;
   nextTick(() => mapReady((map) => map?.resize?.()));
 };
 const resetAfterNavigation = () => {
   routePlanningVisible.value = false;
   navigating.value = false;
-  arNavigating.value = false;
   navigationEnded.value = false;
   searching.value = false;
   searchRef.value?.reset();
@@ -272,7 +279,10 @@ const handlePoiQuery = async (query = route.query) => {
     if (!isCurrent()) return;
     locateButtonRef.value?.stopFollowing();
     if (planning) {
-      const focused = await focusPoiOnMap(poi, { buildingID: query.buildingId, isCurrent });
+      const focused = await focusPoiOnMap(poi, {
+        buildingID: query.buildingId,
+        isCurrent,
+      });
       if (!isCurrent()) return;
       components.show("map-route-planning", {
         fitInitialRoute: !focused,
@@ -289,7 +299,11 @@ const handlePoiQuery = async (query = route.query) => {
     } else {
       components.show("map-poi-detail", {
         ...poi,
-        BUILDING_ID: poi.BUILDING_ID ?? poi.buildingID ?? poi.buildingId ?? query.buildingId,
+        BUILDING_ID:
+          poi.BUILDING_ID ??
+          poi.buildingID ??
+          poi.buildingId ??
+          query.buildingId,
         isDetail: true,
       });
     }
@@ -304,7 +318,6 @@ const handlePoiQuery = async (query = route.query) => {
 const showNavigationEnded = () => {
   routePlanningVisible.value = false;
   navigating.value = false;
-  arNavigating.value = false;
   navigationEnded.value = true;
   searching.value = false;
   searchRef.value?.bodyHide();
@@ -374,7 +387,6 @@ onDeactivated(() => {
   searchRef.value?.bodyHide();
   routePlanningVisible.value = false;
   navigating.value = false;
-  arNavigating.value = false;
   searching.value = false;
 });
 
@@ -420,16 +432,4 @@ onUnmounted(() => {
   text-align: center;
 }
 
-.map-page.ar-navigating .map-container {
-  position: absolute;
-  left: -16%;
-  bottom: 0;
-  width: 132%;
-  height: 31%;
-  overflow: hidden;
-  background: #f5f7fb;
-  -webkit-clip-path: ellipse(60% 100% at 50% 100%);
-  clip-path: ellipse(60% 100% at 50% 100%);
-  z-index: 10002;
-}
 </style>
