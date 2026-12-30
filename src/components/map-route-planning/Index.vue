@@ -710,10 +710,6 @@ const show = async (options = {}) => {
   resetMapSelect();
   emit("show");
   window.dispatchEvent(new CustomEvent("map-route-planning.show"));
-  if (options.forceLocateStart) {
-    const locatePoi = getLocatePoi();
-    if (locatePoi) await applyPoint(locatePoi, "start", shouldFit);
-  }
   if (options.startPoi) await applyPoint(options.startPoi, "start", shouldFit);
   if (options.endPoi) await applyPoint(options.endPoi, "end", shouldFit);
   if (options.autoLocateStart && !startPoi.value) {

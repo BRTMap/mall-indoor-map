@@ -2,15 +2,13 @@
 
 简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTMap/indoor-map-examples)　·　[智石科技官网](https://brtbeacon.cn/)
 
-**商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把品牌列表、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
+**商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把首页商铺目录、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
 
 [智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)。
 
 ## 同一品牌有多家门店，如何导航到正确的一家？
 
 [门店卡片](src/views/home/components/HomeShopCard.vue)会把楼栋和地点标识一起传给地图。即使两家店同名，顾客也能按楼栋和楼层选择目的地。接入室内定位后，可从“我的位置”开始步行导航。
-
-购物结束后，顾客可以从首页进入反向寻车，查找停车位置。
 
 ## 线上体验
 
@@ -26,8 +24,7 @@
 | --- | --- |
 | [src/views/home/useHomeDirectory.js](src/views/home/useHomeDirectory.js) | 查看区域排序、分类与字母条件、分页查询和按 POI 去重。 |
 | [src/views/home/components/HomeShopCard.vue](src/views/home/components/HomeShopCard.vue) | 查看卡片如何把 `poiId` 和 `buildingId` 带到地图。 |
-| [src/views/home/Index.vue](src/views/home/Index.vue) | 查看店铺列表、地图与寻车入口如何组合。 |
-| [src/views/brand-list/](src/views/brand-list/) | 对照独立品牌列表与首页店铺目录。 |
+| [src/views/home/Index.vue](src/views/home/Index.vue) | 查看首页商铺筛选、搜索与地图入口。 |
 
 ## 所需支持
 

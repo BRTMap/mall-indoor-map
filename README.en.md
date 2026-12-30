@@ -10,8 +10,6 @@
 
 The [store card](src/views/home/components/HomeShopCard.vue) passes both the building ID and the point of interest to the map. Shoppers can choose the right building and floor, then use indoor positioning to start directions from their current location.
 
-After shopping, visitors can open the car finder from the home page to locate their parked vehicle.
-
 ## Live demo
 
 <p align="center">
@@ -26,8 +24,7 @@ After shopping, visitors can open the car finder from the home page to locate th
 | --- | --- |
 | [src/views/home/useHomeDirectory.js](src/views/home/useHomeDirectory.js) | Trace area ordering, filters, pagination and POI deduplication. |
 | [src/views/home/components/HomeShopCard.vue](src/views/home/components/HomeShopCard.vue) | See how cards pass `poiId` and `buildingId` to the map. |
-| [src/views/home/Index.vue](src/views/home/Index.vue) | Review the directory, map and car finder shortcuts. |
-| [src/views/brand-list/](src/views/brand-list/) | Compare the brand list with the home directory. |
+| [src/views/home/Index.vue](src/views/home/Index.vue) | Review the store filters, search and map link on the home page. |
 
 ## Integration requirements
 

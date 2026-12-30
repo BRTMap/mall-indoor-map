@@ -162,14 +162,6 @@ const resetAfterNavigation = () => {
   searching.value = false;
   searchRef.value?.reset();
 };
-const getStoredPoi = (key) => {
-  if (!key) return null;
-  try {
-    return JSON.parse(sessionStorage.getItem(key) || "null");
-  } catch {
-    return null;
-  }
-};
 const resolvePoiFromQuery = async (poiId, buildingId) => {
   if (!poiId || !appStore.projectId) return null;
   const activeBuildingId =
@@ -221,8 +213,7 @@ const resolveCoordinateStart = ({ x, y, floor, name, nameEn }) => {
     BUILDING_ID: appStore.project?.building?.id || appStore.product?.buildingId,
   };
 };
-const handlePoiQuery = async (query = route.query) => {
-  if (route.path !== "/map") return;
+const parsePoiQuery = (query) => {
   const planning = String(query.type) === "2";
   const legacyRoute = planning && Boolean(query.endpoiid);
   const coordinateRoute =
@@ -234,6 +225,11 @@ const handlePoiQuery = async (query = route.query) => {
     : legacyRoute
       ? query.endpoiid
       : query.poiid || query.poiId;
+  return { planning, legacyRoute, coordinateRoute, syncedRoute, poiId };
+};
+const handlePoiQuery = async (query, targetPoi) => {
+  if (route.path !== "/map") return;
+  const { planning, legacyRoute, coordinateRoute, syncedRoute, poiId } = parsePoiQuery(query);
   if (!poiId) {
     clearPoiError();
     poiQueryRequest += 1;
@@ -248,7 +244,6 @@ const handlePoiQuery = async (query = route.query) => {
     query.buildingId,
     query.type,
     query.routeMode,
-    query.parkingPoiKey,
     query.t,
     query.x,
     query.y,
@@ -264,8 +259,7 @@ const handlePoiQuery = async (query = route.query) => {
   const isCurrent = () => request === poiQueryRequest && route.path === "/map";
   try {
     const [poi, startPoi] = await Promise.all([
-      getStoredPoi(query.parkingPoiKey) ||
-        resolvePoiFromQuery(poiId, query.buildingId),
+      targetPoi ?? resolvePoiFromQuery(poiId, query.buildingId),
       coordinateRoute
         ? resolveCoordinateStart(query)
         : legacyRoute &&
@@ -289,7 +283,6 @@ const handlePoiQuery = async (query = route.query) => {
         startPoi: startPoi || undefined,
         endPoi: poi,
         autoLocateStart: !syncedRoute,
-        forceLocateStart: !syncedRoute && Boolean(query.emptyParkingType),
         routeMode: (
           legacyRoute ? query.routeMode !== "drive" : query.routeMode === "walk"
         )
@@ -332,8 +325,14 @@ onMounted(async () => {
   window.addEventListener("map-navi.ended", showNavigationEnded);
   window.addEventListener("map-navi-ended.close", resetAfterNavigation);
   try {
-    // create map
-    const { $dom, $map } = await createMap();
+    // SDK 首次加载时可能用默认楼层覆盖 setFloor，初始化和展示共用同一次 POI 查询。
+    const query = route.query;
+    const targetPoi = resolvePoiFromQuery(parsePoiQuery(query).poiId, query.buildingId);
+    void handlePoiQuery(query, targetPoi);
+    const poi = await targetPoi.catch(() => null);
+    if (!mapRef.value) return;
+    const floorID = poi?.FLOOR_ID ?? poi?.floorID ?? poi?.floorId;
+    const { $dom, $map } = await createMap({}, floorID ? { floorID } : {});
     await nextTick();
     if (!mapRef.value) {
       destroyMap();
@@ -375,7 +374,7 @@ onDeactivated(() => {
   stopEditorV6();
   clearPoiError();
   poiQueryRequest += 1;
-  if (syncLoading.value) handledPoiQueryKey = "";
+  handledPoiQueryKey = "";
   syncLoading.value = false;
   components.hide([
     "map-poi-detail",

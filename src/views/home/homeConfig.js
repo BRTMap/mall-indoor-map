@@ -7,8 +7,6 @@ import menu06 from "@/assets/home/menu-06.png";
 
 export const commonFunctions = [
   { key: 'map', label: 'home.mapNavigation', path: '/map' },
-  { key: 'brand', label: 'home.brandSearch', path: '/brand-list' },
-  { key: 'baby', label: 'home.babyService', path: '/nursing-room' },
 ].map((item, index) => ({ ...item, icon: item.icon || `//brtmap.com/prod/nav/app/v5/assets/images/home/menu${index + 1}.png` }));
 
 export const entryItems = [
@@ -75,12 +73,6 @@ export const moreItems = [
     icon: menu04,
     label: { zh: "共享", en: "Share" },
     action: "share",
-  },
-  {
-    key: "emptyParkingNav",
-    icon: menu06,
-    label: { zh: "空车位导航", en: "Empty Parking" },
-    route: { path: "/empty-parking-nav" },
   },
   {
     key: "collection",

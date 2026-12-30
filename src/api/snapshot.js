@@ -94,29 +94,20 @@ async function resolve(config) {
 }
 
 // Match product IDs only. Project and building IDs use different API namespaces.
-const productPath = /^\/(?:c-client\/(?:h5-template|v5)\/product|guide-screen\/(?:h5-template\/)?product|find-car\/atom\/products|infant-room\/(?:atom|consumer)\/products)\/([^/?#]*)(?:[/?#]|$)/;
+const productPath = /^\/(?:c-client\/(?:h5-template|v5)\/product|guide-screen\/(?:h5-template\/)?product)\/([^/?#]*)(?:[/?#]|$)/;
 
 export function snapshotAdapter(networkAdapter) {
   return async config => {
     if (config.url === '/saas/atom/projects:findBySign') return networkAdapter(config);
     const match = productPath.exec(config.url);
-    if (match || config.brandList) {
+    if (match) {
       const result = currentProject;
-      if (match) {
-        const id = decodeURIComponent(match[1]);
-        const products = [...(result?.applications ?? []), ...(result?.functions ?? [])];
-        if (!id || !products.some(item => item.id != null && String(item.id) === id)) {
-          throw new Error('产品 ID 与当前项目不匹配');
-        }
-      } else {
-        const base = `/map-poi/${result.id}/${result.building.id}/public/hot/`;
-        const filters = config.method === 'get' && config.url === base + 'selected/brand';
-        const list = config.method === 'post' && config.url === base + 'v2/search/poi';
-        if (!filters && !list) throw new Error('品牌接口与当前项目不匹配');
+      const id = decodeURIComponent(match[1]);
+      const products = [...(result?.applications ?? []), ...(result?.functions ?? [])];
+      if (!id || !products.some(item => item.id != null && String(item.id) === id)) {
+        throw new Error('产品 ID 与当前项目不匹配');
       }
-      // The brand list POST is a read-only query.
-      const canRetry = config.brandList || (config.method === 'get' &&
-        !config.url.includes('/find-car/') && !config.url.includes('/played-report'));
+      const canRetry = config.method === 'get' && !config.url.includes('/played-report');
       if (!canRetry) return networkAdapter(config);
       if (!config.timeout) config.timeout = 15000;
       try {

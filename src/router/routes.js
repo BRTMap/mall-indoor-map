@@ -12,44 +12,20 @@ export const routes = [
     meta: { uniqueKey: "home" },
     component: () => import("@/views/home/Index.vue"),
   },
-  // Nursing Room
-  {
-    path: "/nursing-room",
-    component: () => import("@/views/nursing-room/Index.vue"),
-  },
-  {
-    path: "/empty-parking-nav",
-    name: "empty-parking-nav",
-    meta: { titleKey: "emptyParking.title" },
-    component: () => import("@/views/empty-parking-nav/Index.vue"),
-  },
-  {
-    path: "/empty-parking-nav/nearby",
-    meta: { titleKey: "emptyParking.nearbyTitle" },
-    props: { mode: "nearby" },
-    component: () => import("@/views/empty-parking-nav/ParkingList.vue"),
-  },
-  {
-    path: "/empty-parking-nav/facility",
-    meta: { titleKey: "emptyParking.facilityTitle" },
-    props: { mode: "facility" },
-    component: () => import("@/views/empty-parking-nav/ParkingList.vue"),
-  },
-  // Brand List
-  {
-    path: "/brand-list",
-    component: () => import("@/views/brand-list/Index.vue"),
-  },
   // Map
   {
     path: "/map",
     component: () => import("@/views/map/Index.vue"),
   },
 
-  { path: "/find-car", redirect: "/home" },
   // Collection
   {
     path: "/collection",
     component: () => import("@/views/collection/Index.vue"),
+  },
+  // 已下线页面的旧链接返回首页，不携带原页面的查询参数。
+  {
+    path: "/:retired(nursing-room|empty-parking-nav|brand-list|find-car)/:pathMatch(.*)*",
+    redirect: { path: "/home", query: {} },
   },
 ];
