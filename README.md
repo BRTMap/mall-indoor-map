@@ -14,8 +14,8 @@
 
 <p align="center">
   <strong>移动端应用</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map.png" width="212" alt="商场地图与品牌导购体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" width="212" alt="商场地图与品牌导购体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html</a>
 </p>
 
 ## 源码入口

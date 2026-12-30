@@ -14,8 +14,8 @@ The [store card](src/views/home/components/HomeShopCard.vue) passes both the bui
 
 <p align="center">
   <strong>Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map.png" width="212" alt="Scan to open Shopping mall map and store directory"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/mall-indoor-map/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" width="212" alt="Scan to open Shopping mall map and store directory"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html</a>
 </p>
 
 ## Source guide
