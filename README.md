@@ -1,6 +1,6 @@
 # 商场室内导航与品牌导购 · BRTMap
 
-[English](README.en.md) · [全部在线体验](https://github.com/BRTMap/indoor-map-examples#demos) · [接入说明](#setup) · [项目咨询](#项目咨询)
+[English](README.en.md) · [全部在线体验](https://github.com/BRTMap/indoor-map-examples#demos) · [接入说明](#setup) · [联系方式](#联系方式)
 
 从门店目录进入地图，按楼栋和楼层区分同名分店，再规划到所选门店的路线。
 
@@ -31,7 +31,7 @@
 
 [地图 API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK 交互示例](https://help.brtmap.com/online-example-threejs/index.html) · [智石科技官网](https://brtbeacon.cn/)
 
-还没有项目配置？可以先在线体验，或[申请试用配置](#项目咨询)。
+还没有项目配置？可以先在线体验，或[申请试用配置](#联系方式)。
 
 ## 本地运行
 
@@ -68,11 +68,13 @@ npm run dev
 
 [查看全部行业功能和在线体验](https://github.com/BRTMap/indoor-map-examples#demos)
 
-## 项目咨询
+<a name="项目咨询"></a>
 
-[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com) · 请说明场馆类型、楼栋和楼层数量、目标终端以及是否需要实时定位。
+## 联系方式
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="添加智石科技微信" width="156">
+如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
+
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
 
 ## 使用与授权
 
