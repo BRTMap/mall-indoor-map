@@ -1,41 +1,37 @@
-# Shopping mall navigation and indoor store directory.智石科技(BRT)
+# Shopping mall navigation and store directory with BRTMap
 
-[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTMap/indoor-map-examples)　·　[Official website](https://brtbeacon.cn/)
+[简体中文](README.md) · [All demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos) · [Integration](#setup) · [Contact](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail)
 
-**How do shoppers find a particular store inside a mall?** This Vue 3 mobile app links the store directory to an indoor map. Browse by area, floor, category or initial, then select a branch to see its location and plan a walking route.
+Open a store from the directory, distinguish branches by building and floor, and plan a route to the selected location.
 
-[智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping, positioning and navigation tools. Explore [BRT mall wayfinding](https://brtbeacon.cn/next/solution/businessProposal).
+**[Try Mall directory](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html)** · [Retail solutions](https://brtbeacon.cn/next/solution/businessProposal)
 
-## How does mall navigation distinguish branches of the same brand?
+## Try a route
 
-The [store card](src/views/home/components/HomeShopCard.vue) passes both the building ID and the point of interest to the map. Shoppers can choose the right building and floor, then use indoor positioning to start directions from their current location.
+Search for NIKE or narrow the directory by floor and category. Open the store, check the floor and set it as the destination. For parking, use the separate [car finder demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-parking-navigation/index.html).
 
-## Live demo
+Assign each branch its own map POI. The directory uses the building and POI IDs to open the right branch. Check floor information whenever tenant records change.
 
 <p align="center">
-  <strong>Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" width="212" alt="Scan to open Shopping mall map and store directory"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://raw.githubusercontent.com/BRTMap/indoor-map-examples/main/docs/demos/mall-map.jpg" alt="Mall directory" width="205"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" alt="Mall directory demo QR" width="156"></a>
 </p>
 
-## Source guide
+Open the mobile example by clicking the preview or scanning the QR code.
 
-| Source | What to look for |
-| --- | --- |
-| [src/views/home/useHomeDirectory.js](src/views/home/useHomeDirectory.js) | Trace area ordering, filters, pagination and POI deduplication. |
-| [src/views/home/components/HomeShopCard.vue](src/views/home/components/HomeShopCard.vue) | See how cards pass `poiId` and `buildingId` to the map. |
-| [src/views/home/Index.vue](src/views/home/Index.vue) | Review the store filters, search and map link on the home page. |
+<a name="setup"></a>
 
-## Integration requirements
+## Use your own venue
 
-To use your own venue, sign in to the [BRT Open Platform](https://open.brtmap.com). Under **建筑与地图 → 建筑管理** (Building Management), find the venue’s `buildingID` and its matching `token`.
+Verify your building ID and map token in the [BRT Open Platform](https://open.brtmap.com) under 建筑与地图 → 建筑管理.
 
-| Developer guide | Integration |
-| --- | --- |
-| [BRTMap · Indoor maps](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | Load the map SDK script and stylesheet, give the map container a width and height, then initialize `brtmap.Map`. |
-| [BRTLoc · Indoor positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | For live mobile positioning, create `brtloc.Location` and listen for `location` and `compass` events to update position and heading. The guide covers H5 integration with WeChat Mini Programs, Alipay Mini Programs and native apps. |
+Create the Git-ignored `src/site.local.js` with a default export containing `baseSign`. Use a project signature approved for browser use. Check [public/config.js](public/config.js) for overrides. The [project lookup](src/api/modules/comm.js) validates the signature online. Ensure the project, store and map services are reachable.
 
-Link each store to a point of interest (POI) on the correct floor and in the correct building. Give each branch of the same brand its own destination ID.
+Browser clients can read frontend configuration and static files. Only use data approved for client access. Keep server secrets out of these files.
+
+[Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
+
+If you need a project configuration, try the live demo or [request evaluation access](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail%20Demo%20Access).
 
 ## Run locally
 
@@ -48,20 +44,48 @@ npm run dev
 
 Run `npm run build` in the app directory to generate `dist/` and `npm run preview` to preview the build.
 
-## Related examples
+## Source guide
 
-| Example | What you can learn |
+| Source | What to look for |
 | --- | --- |
-| [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) | Filter departments by floor and plan a walking route to a clinic |
-| [Exhibition wayfinding](https://github.com/BRTMap/exhibition-indoor-map) | Find booths on a phone or scan a QR code to open a kiosk route on mobile |
+| [src/views/home/useHomeDirectory.js](src/views/home/useHomeDirectory.js) | Trace area ordering, filters, pagination and POI deduplication. |
+| [src/views/home/components/HomeShopCard.vue](src/views/home/components/HomeShopCard.vue) | See how cards pass `poiId` and `buildingId` to the map. |
+| [src/views/home/Index.vue](src/views/home/Index.vue) | Review the store filters, search and map link on the home page. |
+
+## Before integration
+
+**How do I route to the correct branch?**
+
+Map each branch ID to a building, floor and POI. Select destinations by unique ID and update both directory and map when a tenant moves or closes.
+
+**Can I try directions off site?**
+
+Yes. Set a mapped place as the start, choose a store on another floor and run simulated navigation. Routes between floors need connected stairs or lifts in the routing network.
+
+**Can I integrate an existing app?**
+
+Start with the mobile web demo and match your department, booth, store or space IDs to map POIs. See the [positioning guide](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) for WeChat Mini Programs, Alipay Mini Programs and native apps.
+
+[See all industry demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos)
 
 ## Contact
 
-For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Mapping%20Inquiry) or scan the QR code below to add us on WeChat. In your friend request, include **BRTMap + project type**, for example, “BRTMap exhibition guide”.
+[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail) · Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Scan to add us on WeChat" width="240" />
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Contact us on WeChat" width="156">
 
-## Partners
+## Usage and licensing
+
+The original sample application code in this repository is licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute it, including in commercial projects, subject to the license. When redistributing the code, include a copy of the license, mark modified files and retain applicable notices as required by Section 4. See [NOTICE](NOTICE) for attribution.
+
+This license covers only the original sample code. Check the terms for other resources separately.
+
+- The BRTMap mapping, positioning and navigation SDKs, building maps, point of interest (POI) data and online services have separate terms. Use your own authorized API keys and access tokens for deployment.
+- BRTMap and other brand names, trademarks and logos belong to their respective owners. Follow the applicable trademark rules when using them.
+- Assets such as images, videos and fonts, as well as third-party dependencies, are subject to their own licenses.
+
+<details>
+<summary>BrightBeacon partners</summary>
 
 <table>
   <tr>
@@ -172,12 +196,4 @@ For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brt
 
 [Partners on the BRT website](https://brtbeacon.cn/next/about#partners)
 
-## Usage and licensing
-
-The original sample application code in this repository is licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute it, including in commercial projects, subject to the license. When redistributing the code, include a copy of the license, mark modified files and retain applicable notices as required by Section 4. See [NOTICE](NOTICE) for attribution.
-
-This license covers only the original sample code. Check the terms for other resources separately.
-
-- The BRTMap mapping, positioning and navigation SDKs, building maps, point of interest (POI) data and online services have separate terms. Use your own authorized API keys and access tokens for deployment.
-- BRTMap and other brand names, trademarks and logos belong to their respective owners. Follow the applicable trademark rules when using them.
-- Assets such as images, videos and fonts, as well as third-party dependencies, are subject to their own licenses.
+</details>

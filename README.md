@@ -1,41 +1,37 @@
-# 商场导航与室内地图导购.智石科技
+# 商场室内导航与品牌导购 · BRTMap
 
-简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTMap/indoor-map-examples)　·　[智石科技官网](https://brtbeacon.cn/)
+[English](README.en.md) · [全部在线体验](https://github.com/BRTMap/indoor-map-examples#demos) · [接入说明](#setup) · [项目咨询](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail)
 
-**商场里怎么找到某家店？** 这个 Vue 3 商场导航示例把首页商铺目录、门店详情和室内地图连在一起。顾客可按区域、楼层、业态或首字母找店，选中门店后，在地图上查看位置并规划到店路线。
+从门店目录进入地图，按楼栋和楼层区分同名分店，再规划到所选门店的路线。
 
-[智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)。
+**[打开商场电子导购](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html)** · [智慧商场方案](https://brtbeacon.cn/next/solution/businessProposal)
 
-## 同一品牌有多家门店，如何导航到正确的一家？
+## 试一条路线
 
-[门店卡片](src/views/home/components/HomeShopCard.vue)会把楼栋和地点标识一起传给地图。即使两家店同名，顾客也能按楼栋和楼层选择目的地。接入室内定位后，可从“我的位置”开始步行导航。
+在首页输入 NIKE，或用楼层与品类缩小范围。点击门店后核对楼层，再设为终点。需要找车时，可单独体验[停车场反向寻车](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-parking-navigation/index.html)。
 
-## 线上体验
+每个分店应有独立的地图地点 ID。目录按楼栋和地点 ID 打开门店，更新商户信息时请同步核对门店楼层。
 
 <p align="center">
-  <strong>移动端应用</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" width="212" alt="商场地图与品牌导购体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://raw.githubusercontent.com/BRTMap/indoor-map-examples/main/docs/demos/mall-map.jpg" alt="商场电子导购" width="205"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" alt="商场电子导购体验二维码" width="156"></a>
 </p>
 
-## 源码入口
+点击图片或扫描二维码打开手机端示例。
 
-| 源码入口 | 阅读重点 |
-| --- | --- |
-| [src/views/home/useHomeDirectory.js](src/views/home/useHomeDirectory.js) | 查看区域排序、分类与字母条件、分页查询和按 POI 去重。 |
-| [src/views/home/components/HomeShopCard.vue](src/views/home/components/HomeShopCard.vue) | 查看卡片如何把 `poiId` 和 `buildingId` 带到地图。 |
-| [src/views/home/Index.vue](src/views/home/Index.vue) | 查看首页商铺筛选、搜索与地图入口。 |
+<a name="setup"></a>
 
-## 所需支持
+## 接入自己的建筑
 
-接入自己的场馆时，登录[智石开放平台](https://open.brtmap.com)，在「建筑与地图 → 建筑管理」获取目标建筑的 `buildingID` 和对应的有效 `token`。
+从[智石开放平台](https://open.brtmap.com)的「建筑与地图 → 建筑管理」核对建筑 ID 和地图访问令牌。
 
-| 开发文档 | 接入说明 |
-| --- | --- |
-| [BRTMap · 室内地图](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | 加载地图 SDK 的脚本和样式，准备有明确宽高的地图容器，再用 `brtmap.Map` 初始化地图。 |
-| [BRTLoc · 室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | 手机端使用实时定位时，创建 `brtloc.Location`，监听 `location` 获取位置、`compass` 获取朝向。微信小程序、支付宝小程序和原生 App 的 H5 接入方式见文档。 |
+在应用目录新建已被 Git 忽略的 `src/site.local.js`，默认导出含 `baseSign` 的对象，使用获准在浏览器中使用的项目签名。检查 [public/config.js](public/config.js) 中是否有同名覆盖项。启动时应用通过[项目查询接口](src/api/modules/comm.js)校验签名并获取项目。请确认网络可访问项目、门店和地图服务。
 
-将每家门店关联到对应楼栋和楼层的地图兴趣点（POI）。同一品牌有多个分店时，每家分店应有独立的地点标识。
+浏览器可以读取前端配置和静态文件。只使用允许公开给终端的数据，勿写入服务端密钥。
+
+[地图 API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK 交互示例](https://help.brtmap.com/online-example-threejs/index.html) · [智石科技官网](https://brtbeacon.cn/)
+
+还没有项目配置？可以先在线体验，或[申请试用配置](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail%20Demo%20Access)。
 
 ## 本地运行
 
@@ -48,20 +44,48 @@ npm run dev
 
 在工程目录执行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览构建结果。
 
-## 相关应用示例
+## 源码入口
 
-| 选择示例 | 适合解决的问题 |
+| 源码入口 | 阅读重点 |
 | --- | --- |
-| [医院科室导航](https://github.com/BRTMap/hospital-indoor-navigation) | 按楼层筛选科室，在地图上查看诊区并规划步行路线 |
-| [会展地图与展位查找](https://github.com/BRTMap/exhibition-indoor-map) | 在手机上查找展位，或在横屏导引屏上规划路线后扫码同步到手机 |
+| [src/views/home/useHomeDirectory.js](src/views/home/useHomeDirectory.js) | 查看区域排序、分类与字母条件、分页查询和按 POI 去重。 |
+| [src/views/home/components/HomeShopCard.vue](src/views/home/components/HomeShopCard.vue) | 查看卡片如何把 `poiId` 和 `buildingId` 带到地图。 |
+| [src/views/home/Index.vue](src/views/home/Index.vue) | 查看首页商铺筛选、搜索与地图入口。 |
 
-## 联系方式
+## 接入前常见问题
 
-如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Mapping%20Inquiry)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
+**如何避免顾客走到同名门店？**
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
+维护门店编号与建筑、楼层、POI 的映射。优先按唯一标识选择终点，搬迁或撤店后同步更新门店目录和地图。
 
-## 合作品牌
+**没有现场定位也能体验吗？**
+
+可以。选择地图上已有的地点作起点，选择另一楼层的店铺作终点，再启动模拟导航。跨楼层路线需要已连通的楼梯或电梯路网。
+
+**能否接入现有应用？**
+
+可先用 H5 验证选点与路线，再确认业务系统的科室、展位、门店或车位编号与地图 POI 的对应关系。微信小程序、支付宝小程序和原生 App 的定位接入见[定位文档](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html)。
+
+[查看全部行业功能和在线体验](https://github.com/BRTMap/indoor-map-examples#demos)
+
+## 项目咨询
+
+[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail) · 请说明场馆类型、楼栋和楼层数量、目标终端以及是否需要实时定位。
+
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="添加智石科技微信" width="156">
+
+## 使用与授权
+
+本仓库的原创示例应用源码采用 [Apache License 2.0](LICENSE)。遵守协议即可使用、修改和分发这些代码，包括用于商业项目。再分发时，请按协议第 4 条附上协议副本、标明修改过的文件，并保留适用的声明。署名信息见 [NOTICE](NOTICE)。
+
+开源授权仅涵盖上述源码。使用其他资源时，请分别确认授权范围。
+
+- BRTMap 地图、定位和导航 SDK，以及建筑地图、兴趣点（POI）数据和在线服务，适用各自的授权条款。部署时请使用自己获授权的 API 密钥和访问令牌。
+- BRTMap 和其他品牌的名称、商标及标识归各自权利人所有。使用品牌标识须遵守相应的商标规则。
+- 图片、视频、字体等素材及第三方依赖适用各自的许可条款。
+
+<details>
+<summary>智石科技合作品牌</summary>
 
 <table>
   <tr>
@@ -172,12 +196,4 @@ npm run dev
 
 [智石科技官网 · 合作品牌](https://brtbeacon.cn/next/about#partners)
 
-## 使用与授权
-
-本仓库的原创示例应用源码采用 [Apache License 2.0](LICENSE)。遵守协议即可使用、修改和分发这些代码，包括用于商业项目。再分发时，请按协议第 4 条附上协议副本、标明修改过的文件，并保留适用的声明。署名信息见 [NOTICE](NOTICE)。
-
-开源授权仅涵盖上述源码。使用其他资源时，请分别确认授权范围。
-
-- BRTMap 地图、定位和导航 SDK，以及建筑地图、兴趣点（POI）数据和在线服务，适用各自的授权条款。部署时请使用自己获授权的 API 密钥和访问令牌。
-- BRTMap 和其他品牌的名称、商标及标识归各自权利人所有。使用品牌标识须遵守相应的商标规则。
-- 图片、视频、字体等素材及第三方依赖适用各自的许可条款。
+</details>
