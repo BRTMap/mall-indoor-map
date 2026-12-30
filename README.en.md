@@ -1,6 +1,6 @@
 # Shopping mall navigation and store directory with BRTMap
 
-[简体中文](README.md) · [All demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos) · [Integration](#setup) · [Contact](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail)
+[简体中文](README.md) · [All demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos) · [Integration](#setup) · [Contact](#contact)
 
 Open a store from the directory, distinguish branches by building and floor, and plan a route to the selected location.
 
@@ -31,7 +31,7 @@ Browser clients can read frontend configuration and static files. Only use data 
 
 [Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
 
-If you need a project configuration, try the live demo or [request evaluation access](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail%20Demo%20Access).
+If you need a project configuration, try the live demo or [request evaluation access](#contact).
 
 ## Run locally
 
@@ -70,7 +70,13 @@ Start with the mobile web demo and match your department, booth, store or space 
 
 ## Contact
 
-[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20Retail) · Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
+[Open your email app](mailto:cloud@brtbeacon.com), copy the address below into webmail, or scan the QR code to contact us on WeChat.
+
+```text
+cloud@brtbeacon.com
+```
+
+Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
 
 <img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Contact us on WeChat" width="156">
 
