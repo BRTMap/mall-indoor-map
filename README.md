@@ -27,8 +27,6 @@
 
 在应用目录新建已被 Git 忽略的 `src/site.local.js`，默认导出含 `baseSign` 的对象，使用获准在浏览器中使用的项目签名。检查 [public/config.js](public/config.js) 中是否有同名覆盖项。启动时应用通过[项目查询接口](src/api/modules/comm.js)校验签名并获取项目。请确认网络可访问项目、门店和地图服务。
 
-浏览器可以读取前端配置和静态文件。只使用允许公开给终端的数据，勿写入服务端密钥。
-
 [地图 API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK 交互示例](https://help.brtmap.com/online-example-threejs/index.html) · [智石科技官网](https://brtbeacon.cn/)
 
 还没有项目配置？可以先在线体验，或[申请试用配置](#联系方式)。

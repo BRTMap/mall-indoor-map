@@ -27,8 +27,6 @@ Verify your building ID and map token in the [BRT Open Platform](https://open.br
 
 Create the Git-ignored `src/site.local.js` with a default export containing `baseSign`. Use a project signature approved for browser use. Check [public/config.js](public/config.js) for overrides. The [project lookup](src/api/modules/comm.js) validates the signature online. Ensure the project, store and map services are reachable.
 
-Browser clients can read frontend configuration and static files. Only use data approved for client access. Keep server secrets out of these files.
-
 [Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
 
 If you need a project configuration, try the live demo or [request evaluation access](#contact).
