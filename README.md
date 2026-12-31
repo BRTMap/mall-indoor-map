@@ -13,7 +13,7 @@
 每个分店应有独立的地图地点 ID。目录按楼栋和地点 ID 打开门店，更新商户信息时请同步核对门店楼层。
 
 <p align="center">
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://raw.githubusercontent.com/BRTMap/indoor-map-examples/main/docs/demos/mall-map.jpg" alt="商场电子导购" width="205"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/mall-indoor-map/docs/demos/mall-map.jpg" alt="商场电子导购" width="205"></a>
   <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png" alt="商场电子导购体验二维码" width="156"></a>
 </p>
 
@@ -72,7 +72,7 @@ npm run dev
 
 如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
+<img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/mall-indoor-map/docs/readme/wechat.png" alt="微信添加好友二维码" width="240" />
 
 ## 使用与授权
 
